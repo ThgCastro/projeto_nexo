@@ -1,19 +1,55 @@
 package org.curso.ecommerce.projeto_nexo.config;
 
+import lombok.RequiredArgsConstructor;
+import org.curso.ecommerce.projeto_nexo.usuario.infrastructure.repository.UsuarioRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.security.web.SecurityFilterChain;
 
+import java.util.List;
+
 @Configuration
+@RequiredArgsConstructor
 public class SecurityConfig {
+
+    private final UsuarioRepository usuarioRepository;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         return http
                 .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/pagamentos/webhook").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/categorias/**", "/produtos/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/categorias/**", "/produtos/**").hasRole("ADMIN")
+                        .anyRequest().authenticated()
+                )
+                .oauth2ResourceServer(oauth2 -> oauth2
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAbstractAuthenticationTokenConverter())))
                 .build();
     }
+
+    private Converter<Jwt, AbstractAuthenticationToken> jwtAbstractAuthenticationTokenConverter(){
+        return jwt -> {
+            String clerkId = jwt.getSubject();
+            List<SimpleGrantedAuthority> authorities = usuarioRepository.findByClerkId(clerkId)
+                    .map(usuario -> List.of(new SimpleGrantedAuthority("ROLE_" + usuario.getRole().name())))
+                    .orElse(List.of());
+            return new JwtAuthenticationToken(jwt, authorities, clerkId);
+        };
+    }
+
+
 }
