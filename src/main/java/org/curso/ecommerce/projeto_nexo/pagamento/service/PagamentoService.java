@@ -8,6 +8,7 @@ import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
 import lombok.RequiredArgsConstructor;
 import org.curso.ecommerce.projeto_nexo.config.exception.ResourceNotFoundException;
+import org.curso.ecommerce.projeto_nexo.notificacao.service.NotificacaoService;
 import org.curso.ecommerce.projeto_nexo.pagamento.dto.CheckoutResponseDTO;
 import org.curso.ecommerce.projeto_nexo.pedido.infrastructure.entity.ItemPedido;
 import org.curso.ecommerce.projeto_nexo.pedido.infrastructure.entity.Pedido;
@@ -23,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class PagamentoService {
 
     public final PedidoRepository pedidoRepository;
+    private final NotificacaoService notificacaoService;
 
     @Value("${stripe.webhook.secret}")
     private String webhookSecret;
@@ -45,6 +47,7 @@ public class PagamentoService {
                 }
                 pedido.setStatusPedido(StatusPedido.PAGO);
                 pedidoRepository.save(pedido);
+                notificacaoService.enviarConfirmacaoPagamento(pedido);
             }
         }
     }
