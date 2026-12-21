@@ -26,6 +26,9 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.flywaydb:flyway-database-postgresql'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+    implementation('com.stripe:stripe-java:35.0.0')
+    implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server:4.2.1")
+    implementation("com.svix:svix:2.11.2")
     compileOnly 'org.projectlombok:lombok'
     runtimeOnly 'org.postgresql:postgresql'
     annotationProcessor 'org.projectlombok:lombok'

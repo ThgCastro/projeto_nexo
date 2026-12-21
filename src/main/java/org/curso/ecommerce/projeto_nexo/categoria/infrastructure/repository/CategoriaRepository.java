@@ -4,4 +4,5 @@ import org.curso.ecommerce.projeto_nexo.categoria.infrastructure.entity.Categori
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
+    boolean existsBySlug(String slug);
 }
