@@ -39,4 +39,20 @@ public class UsuarioService {
                 .map(UsuarioResponseDTO::fromEntity)
                 .toList();
     }
+
+    @Transactional
+    public void criarSeNaoExistir(String clerkId, String nome, String email){
+        if (repository.findByClerkId(clerkId).isPresent()){
+            return;
+        }
+        String nomeValido = (nome == null || nome.isBlank())
+                ? email.split("@")[0]
+                : nome.trim();
+        Usuario usuario = new Usuario();
+        usuario.setClerkId(clerkId);
+        usuario.setEmail(email);
+        usuario.setNome(nomeValido);
+        usuario.setRole(Role.USUARIO);
+        repository.save(usuario);
+    }
 }

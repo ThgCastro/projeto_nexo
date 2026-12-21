@@ -7,6 +7,8 @@ import org.curso.ecommerce.projeto_nexo.pedido.application.dto.PedidoResponseDTO
 import org.curso.ecommerce.projeto_nexo.pedido.application.service.PedidoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,13 +21,15 @@ public class PedidoController {
     private final PedidoService service;
 
     @PostMapping
-    public ResponseEntity<PedidoResponseDTO> criar(@Valid @RequestBody PedidoRequestDTO dto){
-        PedidoResponseDTO response = service.criar(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    public ResponseEntity<PedidoResponseDTO> criar(@RequestBody PedidoRequestDTO dto,
+                                                   @AuthenticationPrincipal Jwt jwt){
+        String clerkId = jwt.getSubject();
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(dto, clerkId));
     }
 
     @GetMapping
-    public ResponseEntity<List<PedidoResponseDTO>> listarTodos(){
-        return ResponseEntity.ok(service.listarTodos());
+    public ResponseEntity<List<PedidoResponseDTO>> listarMeusPedidos(@AuthenticationPrincipal Jwt jwt){
+        String clerkId = jwt.getSubject();
+        return ResponseEntity.ok(service.listar(clerkId));
     }
 }

@@ -28,8 +28,8 @@ public class PedidoService {
     private final ProdutoRepository produtoRepository;
 
     @Transactional
-    public PedidoResponseDTO criar(PedidoRequestDTO dto){
-        Usuario usuario = usuarioRepository.findById(dto.usuarioId())
+    public PedidoResponseDTO criar(PedidoRequestDTO dto, String clerkId){
+        Usuario usuario = usuarioRepository.findByClerkId(clerkId)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
         Pedido pedido = new Pedido();
         pedido.setUsuario(usuario);
@@ -61,8 +61,8 @@ public class PedidoService {
     }
 
     @Transactional
-    public List<PedidoResponseDTO> listarTodos(){
-        return pedidoRepository.findAll()
+    public List<PedidoResponseDTO> listar(String clerkId){
+        return pedidoRepository.findByUsuarioClerkId(clerkId)
                 .stream()
                 .map(PedidoResponseDTO::fromEntity)
                 .toList();

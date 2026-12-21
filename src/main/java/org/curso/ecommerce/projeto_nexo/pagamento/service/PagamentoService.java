@@ -19,6 +19,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.file.AccessDeniedException;
+
 @Service
 @RequiredArgsConstructor
 public class PagamentoService {
@@ -53,9 +55,12 @@ public class PagamentoService {
     }
 
     @Transactional
-    public CheckoutResponseDTO criarSessaoCheckout(Long pedidoId){
+    public CheckoutResponseDTO criarSessaoCheckout(Long pedidoId, String clerkId) throws AccessDeniedException {
         Pedido pedido = pedidoRepository.findById(pedidoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado"));
+        if(!pedido.getUsuario().getClerkId().equals(clerkId)){
+            throw new AccessDeniedException("Você não tem permissão para pagar esse pedido");
+        }
         if (pedido.getStatusPedido() != StatusPedido.PENDENTE){
             throw new IllegalArgumentException("Apenas pedidos pendentes podem ir ao checkout");
         }

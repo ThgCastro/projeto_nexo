@@ -34,6 +34,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/pagamentos/webhook").permitAll()
                         .requestMatchers(HttpMethod.GET, "/categorias/**", "/produtos/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/categorias/**", "/produtos/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/webhooks/clerk").permitAll()
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
