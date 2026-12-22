@@ -66,8 +66,8 @@ public class PagamentoService {
         }
         SessionCreateParams.Builder paramsBuilder = SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
-                .setSuccessUrl("http://localhost:3000/sucesso?session_id={CHECKOUT_SESSION_ID}")
-                .setCancelUrl("http://localhost:3000/cancelado");
+                .setSuccessUrl("http://localhost:4200/sucesso?session_id={CHECKOUT_SESSION_ID}")
+                .setCancelUrl("http://localhost:4200/pedidos");
         for (ItemPedido item : pedido.getItens()){
             SessionCreateParams.LineItem lineItem = SessionCreateParams.LineItem.builder()
                     .setQuantity((long) item.getQuantidade())
