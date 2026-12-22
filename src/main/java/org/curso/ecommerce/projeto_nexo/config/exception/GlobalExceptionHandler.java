@@ -39,7 +39,7 @@ public class GlobalExceptionHandler {
                 "Erro de validação",
                 "Um ou mais campos estão inválidos",
                 Instant.now(),
-                null
+                fields
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
