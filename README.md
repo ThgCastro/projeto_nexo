@@ -174,9 +174,9 @@ O controle transacional e os bloqueios pessimistas do PostgreSQL foram exercitad
 | `GET /produtos` | Público |
 | `POST /categorias` | Restrito (ADMIN) |
 | `POST /produtos` | Restrito (ADMIN) |
-| Endpoints de usuários | Autenticado, conforme configuração da aplicação |
-| Endpoints de pedidos | Autenticado; operações de pedido usam a identidade do JWT |
-| `POST /pagamentos/checkout/{pedidoId}` | Autenticado; o serviço verifica a propriedade do pedido |
+| Endpoints de usuários | Autenticado |
+| Endpoints de pedidos | Autenticado |
+| `POST /pagamentos/checkout/{pedidoId}` | Autenticado |
 | `POST /pagamentos/webhook` | Público na camada HTTP |
 | `POST /webhooks/clerk` | Público na camada HTTP |
 
