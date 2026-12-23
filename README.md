@@ -10,7 +10,7 @@ O projeto foi construído com foco em organização por domínio, persistência 
 |---|---|
 | Java 25 | Linguagem e runtime do projeto |
 | Spring Boot 4.2.1 | Configuração e execução da aplicação (Framework) |
-| Neon | Banco de dados Postgres |
+| Neon | Hospedagem do danco Postgres |
 | Clerk | Identidade e autenticação dos usuários |
 | Resend | Envio de e-mails automáticos ao finalizar o pagamento |
 
@@ -75,7 +75,7 @@ src/main/java/org/curso/ecommerce/projeto_nexo/
 
 ## Modelo de domínio
 
-O schema relacional inicial é composto por cinco tabelas:
+O schema relacional é composto por cinco tabelas:
 
 ```mermaid
 erDiagram
@@ -127,8 +127,8 @@ erDiagram
 
 ### Decisões de modelagem
 
-- O preço é armazenado em centavos, evitando cálculos monetários com float.
-- `item_pedido` armazena a quantidade e o preço unitário no momento da compra. Assim, o histórico do pedido não depende de uma futura alteração do preço do produto.
+- O preço é armazenado em centavos, como número inteiro, evitando cálculos com ponto flutuante (float arredonda errado e gera diferença de centavos no caixa).
+- `item_pedido` armazena a quantidade e o preço unitário no momento da compra.
 - O pedido pertence a um usuário; os itens associam o pedido aos produtos comprados.
 
 ## Fluxos principais
