@@ -272,5 +272,5 @@ Os DTOs utilizam Jakarta Bean Validation para declarar regras de entrada, como c
 
 ## Status do projeto
 
-O Nexo é um projeto em desenvolvimento, com foco em consolidar uma API de e-commerce e seus fluxos essenciais. A implementação foi exercitada com testes automatizados e PostgreSQL em ambiente efêmero. A publicação em produção depende da validação final da integração de pagamentos, configuração por ambiente, credenciais e procedimentos operacionais do banco.
+A implementação foi exercitada com testes automatizados e PostgreSQL em ambiente efêmero. A publicação em produção depende da validação final da integração de pagamentos, configuração por ambiente, credenciais e procedimentos operacionais do banco.
 
