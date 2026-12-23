@@ -71,7 +71,7 @@ src/main/java/org/curso/ecommerce/projeto_nexo/
 - **Repository:** abstrai consultas e operações de persistência por meio do Spring Data JPA.
 - **Config:** centraliza segurança, integração externa e tratamento global de exceções.
 
-## Modelo de domínio
+## Modelo de domínio do BD
 
 O schema relacional é composto por cinco tabelas:
 
