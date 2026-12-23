@@ -39,8 +39,11 @@ public class PedidoService {
         int totalCents = 0;
 
         for (ItemPedidoRequestDTO itemDto : dto.itens()){
-            Produto produto = produtoRepository.findById(itemDto.produtoId())
+            Produto produto = produtoRepository.findByIdForUpdate(itemDto.produtoId())
                     .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado"));
+            if (!produto.isAtivo()){
+                throw new IllegalArgumentException("Produto indisponível" + produto.getNome());
+            }
             if (produto.getQtdeEstoque() < itemDto.quantidade()){
                 throw new IllegalArgumentException("Estoque insuficiente para o produto: " + produto.getNome());
             }

@@ -21,7 +21,7 @@ public class PedidoController {
     private final PedidoService service;
 
     @PostMapping
-    public ResponseEntity<PedidoResponseDTO> criar(@RequestBody PedidoRequestDTO dto,
+    public ResponseEntity<PedidoResponseDTO> criar(@RequestBody @Valid PedidoRequestDTO dto,
                                                    @AuthenticationPrincipal Jwt jwt){
         String clerkId = jwt.getSubject();
         return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(dto, clerkId));
