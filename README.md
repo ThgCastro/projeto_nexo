@@ -10,7 +10,7 @@ O projeto foi construído com foco em organização por domínio, persistência 
 |---|---|
 | Java 25 | Linguagem e runtime do projeto |
 | Spring Boot 4.2.1 | Configuração e execução da aplicação (Framework) |
-| PostgreSQL | Banco de dados |
+| Neon | Banco de dados Postgres |
 | Clerk | Identidade e autenticação dos usuários |
 | Resend | Envio de e-mails automáticos ao finalizar o pagamento |
 
