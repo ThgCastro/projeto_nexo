@@ -1,6 +1,6 @@
 # Backend do E-commerce Nexo
 
-Desenvolvido como projeto de portfólio para aplicar conceitos de desenvolvimento backend com Java, Spring Boot, APIs REST, PostgreSQL, segurança, transações e serviços externos como se fosse uma aplicação real de um DEV.
+Desenvolvido como projeto de portfólio para aplicar conceitos de desenvolvimento backend com Java, Spring Boot, APIs REST, PostgreSQL, segurança, transações e serviços externos como se fosse uma aplicação real de um desenvolvedor.
 
 ## Tecnologias
 
