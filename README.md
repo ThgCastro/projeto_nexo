@@ -180,7 +180,7 @@ O controle transacional e os bloqueios pessimistas do PostgreSQL foram exercitad
 | `POST /pagamentos/webhook` | Público na camada HTTP |
 | `POST /webhooks/clerk` | Público na camada HTTP |
 
-A liberação HTTP de webhooks não significa que qualquer requisição seja confiável: a assinatura enviada pelo provedor é validada antes de processar o evento.
+A liberação HTTP não significa que qualquer requisição seja confiável. A assinatura enviada pelo provedor é validada antes de processar o evento.
 
 ## Rotas dos controllers
 
