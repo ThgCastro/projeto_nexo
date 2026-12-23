@@ -172,14 +172,13 @@ O controle transacional e os bloqueios pessimistas do PostgreSQL foram exercitad
 |---|---|
 | `GET /categorias` | Público |
 | `GET /produtos` | Público |
-| `POST /categorias` | Papel `ADMIN` |
-| `POST /produtos` | Papel `ADMIN` |
+| `POST /categorias` | Restrito (ADMIN) |
+| `POST /produtos` | Restrito (ADMIN) |
 | Endpoints de usuários | Autenticado, conforme configuração da aplicação |
 | Endpoints de pedidos | Autenticado; operações de pedido usam a identidade do JWT |
 | `POST /pagamentos/checkout/{pedidoId}` | Autenticado; o serviço verifica a propriedade do pedido |
-| `POST /pagamentos/webhook` | Público na camada HTTP; valida a assinatura Stripe |
-| `POST /webhooks/clerk` | Público na camada HTTP; valida a assinatura Svix |
-| Swagger / OpenAPI | Público |
+| `POST /pagamentos/webhook` | Público na camada HTTP |
+| `POST /webhooks/clerk` | Público na camada HTTP |
 
 A liberação HTTP de webhooks não significa que qualquer requisição seja confiável: a assinatura enviada pelo provedor é validada antes de processar o evento.
 
