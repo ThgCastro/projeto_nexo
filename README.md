@@ -1,8 +1,6 @@
 # Backend do E-commerce Nexo
 
-API REST para uma plataforma de e-commerce, desenvolvida com **Java e Spring Boot**. O backend concentra as regras de negócio da loja: catálogo de produtos e categorias, usuários, criação de pedidos, reserva de estoque e integração de pagamentos.
-
-O projeto foi construído com foco em organização por domínio, persistência relacional, segurança baseada em JWT e integração com serviços externos.
+Desenvolvido como projeto de portfólio para aplicar conceitos de desenvolvimento backend com Java, Spring Boot, APIs REST, PostgreSQL, segurança, transações e serviços externos como se fosse uma aplicação real de um DEV.
 
 ## Tecnologias
 
@@ -166,22 +164,6 @@ O controle transacional e os bloqueios pessimistas do PostgreSQL foram exercitad
 - As authorities são derivadas do papel (`role`) armazenado no banco.
 - O webhook do Clerk utiliza os cabeçalhos Svix para verificar a autenticidade dos eventos recebidos.
 
-## Segurança e autorização
-
-| Recurso | Acesso |
-|---|---|
-| `GET /categorias` | Público |
-| `GET /produtos` | Público |
-| `POST /categorias` | Restrito (ADMIN) |
-| `POST /produtos` | Restrito (ADMIN) |
-| Endpoints de usuários | Autenticado |
-| Endpoints de pedidos | Autenticado |
-| `POST /pagamentos/checkout/{pedidoId}` | Autenticado |
-| `POST /pagamentos/webhook` | Público na camada HTTP |
-| `POST /webhooks/clerk` | Público na camada HTTP |
-
-A liberação HTTP não significa que qualquer requisição seja confiável. A assinatura enviada pelo provedor é validada antes de processar o evento.
-
 ## Rotas dos controllers
 
 | Método | Endpoint | Descrição | Acesso |
@@ -217,8 +199,6 @@ A liberação HTTP não significa que qualquer requisição seja confiável. A a
 }
 ```
 
-O preço não é enviado pelo cliente. O backend consulta o preço cadastrado no bando de dados para cada produto.
-
 ### Exemplo — iniciar checkout
 
 `POST /pagamentos/checkout/123`
@@ -231,21 +211,6 @@ A resposta do checkout utiliza o DTO:
   "checkoutUrl": "https://checkout.stripe.com/..."
 }
 ```
-
-## Banco de dados e migrations
-
-O PostgreSQL é o banco relacional da aplicação. O Flyway gerencia a criação do schema.
-
-A estrutura de referência documentada neste projeto é a migration:
-
-```text
-src/main/resources/db/migration/
-└── V1__create_initial_tables.sql
-```
-
-A V1 cria as tabelas `usuario`, `categoria`, `produto`, `pedido` e `item_pedido`, incluindo suas chaves primárias, estrangeiras e restrições de unicidade.
-
-O Hibernate está configurado para validar o mapeamento com o schema (`spring.jpa.hibernate.ddl-auto=validate`), em vez de atualizar automaticamente a estrutura do banco.
 
 ## Configuração e execução local
 
@@ -304,14 +269,7 @@ A aplicação centraliza o tratamento de exceções com `@RestControllerAdvice`,
 
 Os DTOs utilizam Jakarta Bean Validation para declarar regras de entrada, como campos obrigatórios, e-mail válido e quantidades positivas de produtos.
 
----
-
 ## Status do projeto
 
 O Nexo é um projeto em desenvolvimento, com foco em consolidar uma API de e-commerce e seus fluxos essenciais. A implementação foi exercitada com testes automatizados e PostgreSQL em ambiente efêmero. A publicação em produção depende da validação final da integração de pagamentos, configuração por ambiente, credenciais e procedimentos operacionais do banco.
 
----
-
-## Autor
-
-Desenvolvido como projeto de portfólio para aplicar conceitos de desenvolvimento backend com Java, Spring Boot, APIs REST, PostgreSQL, segurança, transações e serviços externos.
