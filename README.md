@@ -139,8 +139,6 @@ erDiagram
 3. Os services recuperam as entidades pelos repositories.
 4. Os dados são convertidos em DTOs de resposta.
 
-As consultas `GET /categorias` e `GET /produtos` são públicas.
-
 ### 2. Criação de pedido e reserva de estoque
 
 1. O cliente autenticado envia os produtos e as quantidades desejadas.
