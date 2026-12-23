@@ -162,14 +162,11 @@ O controle transacional e os bloqueios pessimistas do PostgreSQL foram exercitad
 
 ### 4. Integração com Clerk
 
-- A API atua como OAuth2 Resource Server e valida JWTs.
 - O identificador `sub` do token é associado ao `clerk_id` do usuário local.
 - As authorities são derivadas do papel (`role`) armazenado no banco.
 - O webhook do Clerk utiliza os cabeçalhos Svix para verificar a autenticidade dos eventos recebidos.
 
 ## Segurança e autorização
-
-A aplicação utiliza Spring Security com sessões stateless e validação JWT.
 
 | Recurso | Acesso |
 |---|---|
