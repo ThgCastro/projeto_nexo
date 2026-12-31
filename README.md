@@ -18,7 +18,6 @@ Desenvolvido como projeto de portfólio para aplicar conceitos de desenvolviment
 A aplicação é organizada por domínio, com separação entre camada de aplicação e infraestrutura.
 
 ```text
-src/main/java/org/curso/ecommerce/projeto_nexo/
 ├── categoria/
 │   ├── application/
 │   │   ├── controller/
