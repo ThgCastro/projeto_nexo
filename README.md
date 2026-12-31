@@ -7,7 +7,7 @@ Desenvolvido como projeto de portfólio para aplicar conceitos de desenvolviment
 | Tecnologia | Utilização |
 |---|---|
 | Java 25 | Linguagem e runtime do projeto |
-| Spring Boot 4.2.1 | Configuração e execução da aplicação (Framework) |
+| Spring Boot | Configuração e execução da aplicação |
 | Neon | Hospedagem do banco Postgres |
 | Stripe | Processador de pagamentos |
 | Clerk | Identidade e autenticação dos usuários |
