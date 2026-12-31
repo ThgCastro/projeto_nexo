@@ -182,37 +182,6 @@ O controle transacional e os bloqueios pessimistas do PostgreSQL foram exercitad
 | `POST` | `/pagamentos/webhook` | Recebe eventos Stripe | Assinatura Stripe obrigatória |
 | `POST` | `/webhooks/clerk` | Recebe eventos Clerk | Assinatura Svix obrigatória |
 
-### Exemplo — criação de pedido
-
-`POST /pedidos`
-
-```json
-{
-  "itens": [
-    {
-      "produtoId": 1,
-      "quantidade": 2
-    },
-    {
-      "produtoId": 4,
-      "quantidade": 1
-    }
-  ]
-}
-```
-
-### Exemplo — iniciar checkout
-
-`POST /pagamentos/checkout/123`
-
-A resposta do checkout utiliza o DTO:
-
-```json
-{
-  "sessionId": "cs_test_...",
-  "checkoutUrl": "https://checkout.stripe.com/..."
-}
-```
 
 ## Configuração e execução local
 
