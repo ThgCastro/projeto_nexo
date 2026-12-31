@@ -8,7 +8,7 @@ Desenvolvido como projeto de portfólio para aplicar conceitos de desenvolviment
 |---|---|
 | Java 25 | Linguagem e runtime do projeto |
 | Spring Boot | Configuração e execução da aplicação |
-| Neon | Hospedagem do banco Postgres |
+| Neon | Hospedagem do banco PostgreSQL |
 | Stripe | Processador de pagamentos |
 | Clerk | Identidade e autenticação dos usuários |
 | Resend | Envio de e-mails automáticos ao finalizar o pagamento |
