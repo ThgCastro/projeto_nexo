@@ -128,6 +128,7 @@ se não apareceu, recarregue a página.
 
 - O preço é armazenado em centavos, como número inteiro, evitando cálculos com ponto flutuante (float arredonda errado e gera diferença de centavos no caixa).
 - `item_pedido` armazena a quantidade e o preço unitário no momento da compra.
+- Um banco relacional permite representar naturalmente os relacionamentos e as regras de negócio essenciais para uma operação de e-commerce.
 
 ## Fluxos principais
 
