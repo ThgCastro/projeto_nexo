@@ -196,7 +196,7 @@ O controle transacional e os bloqueios pessimistas do PostgreSQL foram exercitad
 ### 1. Clonar o repositório
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
+git clone <https://github.com/ThgCastro/projeto_nexo>
 cd projeto_nexo
 ```
 
