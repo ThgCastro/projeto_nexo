@@ -123,6 +123,7 @@ erDiagram
         bigint produto_id FK
     }
 ```
+se não apareceu, recarregue a página.
 
 ### Decisões de modelagem
 
