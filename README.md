@@ -213,7 +213,6 @@ export STRIPE_SECRET_KEY="<sua-chave-stripe-de-teste>"
 export STRIPE_WEBHOOK_SECRET="<seu-segredo-do-webhook-stripe>"
 export RESEND_API_KEY="<sua-chave-resend>"
 export RESEND_FROM_EMAIL="Nexo <no-reply@seudominio.com>"
-export APP_SECURITY_CORS_ALLOWED_ORIGINS="<origem-do-frontend>"
 ```
 
 ### 3. Executar a aplicação
